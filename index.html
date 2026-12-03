@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Biossimetric — Folder 3D Realista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport"></div>
+
+      <!-- Tela de carregamento -->
+      <div id="loader" class="loader">
+        <div class="loader-card">
+          <div class="loader-badge">BIOSSIMETRIC STUDIO 3D</div>
+          <h2>Preparando Folder Fotorrealista</h2>
+          <p>Gerando mapas PBR de papel couché 300g e verniz dourado...</p>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra superior -->
+      <header class="topbar hud-item">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div class="brand-text">
+            <div class="brand-title">Biossimetric &bull; Folder 3D Realista</div>
+            <div class="brand-sub">6 páginas &bull; Couché 300g com Verniz Dourado</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-studio-toggle" class="btn-ghost mobile-only" title="Abrir/Fechar Ajustes">
+            &#9881; Ajustes
+          </button>
+          <button id="btn-autorotate" class="btn-ghost" title="Girar suavemente (R)">
+            <span>&#x21BB;</span> <span class="btn-label">Girar</span>
+          </button>
+          <button id="btn-toggle-hud" class="btn-ghost" title="Ocultar/Exibir painéis (H)">
+            <span class="btn-label">Ocultar</span>
+          </button>
+          <button id="btn-capture" class="btn-gold" title="Baixar render em PNG (P)">
+            PNG
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel lateral / gaveta de controles físicos -->
+      <aside id="inspector" class="inspector hud-item">
+        <div class="inspector-header">
+          <span>Controles de Estúdio</span>
+          <button id="btn-collapse" class="btn-icon" title="Recolher painel">&minus;</button>
+        </div>
+
+        <div class="inspector-body">
+          <div class="control-group">
+            <label>Tipo de Dobra</label>
+            <div class="segmented" id="fold-type-group">
+              <button data-fold="cfold" class="active">Envolvente (C)</button>
+              <button data-fold="zfold">Sanfona (Z)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-left">Dobra Esquerda (Capa / L1)</label>
+              <span id="val-left" class="val-pill">176&deg;</span>
+            </div>
+            <input id="slider-left" type="range" min="-178" max="178" value="176" step="1" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-right">Dobra Direita (L3 / L4)</label>
+              <span id="val-right" class="val-pill">180&deg;</span>
+            </div>
+            <input id="slider-right" type="range" min="-178" max="180" value="180" step="1" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-tilt">Inclinação na Mesa</label>
+              <span id="val-tilt" class="val-pill">-5&deg;</span>
+            </div>
+            <input id="slider-tilt" type="range" min="-90" max="12" value="-5" step="1" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-light">Ângulo da Luz Principal</label>
+              <span id="val-light" class="val-pill">38&deg;</span>
+            </div>
+            <input id="slider-light" type="range" min="-180" max="180" value="38" step="1" />
+          </div>
+
+          <div class="control-group">
+            <label>Acabamento do Papel</label>
+            <div class="segmented" id="finish-group">
+              <button data-finish="silk" class="active">Silk + Verniz</button>
+              <button data-finish="gloss">Brilho</button>
+              <button data-finish="cotton">Fosco</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Cenário do Estúdio</label>
+            <div class="segmented" id="stage-group">
+              <button data-stage="slate" class="active">Ardósia</button>
+              <button data-stage="walnut">Madeira</button>
+              <button data-stage="emerald">Esmeralda</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Barra inferior de cenas guiadas -->
+      <nav class="stage-bar hud-item" aria-label="Cenas de leitura do folder">
+        <button class="stage-btn active" data-preset="capa">
+          <span class="stage-num">01</span>
+          <span class="stage-label">Capa</span>
+        </button>
+        <button class="stage-btn" data-preset="opening">
+          <span class="stage-num">02</span>
+          <span class="stage-label">Abrindo (L1 + L4)</span>
+        </button>
+        <button class="stage-btn" data-preset="inside">
+          <span class="stage-num">03</span>
+          <span class="stage-label">Interior (L1–L3)</span>
+        </button>
+        <button class="stage-btn" data-preset="stand">
+          <span class="stage-num">04</span>
+          <span class="stage-label">Display 3D</span>
+        </button>
+        <button class="stage-btn" data-preset="table">
+          <span class="stage-num">05</span>
+          <span class="stage-label">Sobre a Mesa</span>
+        </button>
+        <button class="stage-btn" data-preset="outside">
+          <span class="stage-num">06</span>
+          <span class="stage-label">Externo (L4–Capa)</span>
+        </button>
+        <button class="stage-btn" data-preset="qrcode">
+          <span class="stage-num">07</span>
+          <span class="stage-label">QR Code (L5)</span>
+        </button>
+      </nav>
+
+      <!-- Dica discreta -->
+      <div id="hud-hint" class="hud-hint">
+        Arraste para girar &bull; Pinça/Scroll para zoom &bull; Setas &larr;/&rarr; trocam cena &bull; Tecla <b>H</b> oculta HUD
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
